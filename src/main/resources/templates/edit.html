@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sửa Capital</title>
+</head>
+<body>
+<h2>Sửa Capital</h2>
+
+<form th:action="@{'/capitals/update/' + ${capital.id}}" th:object="${capital}" method="post">
+    <label>Tên: </label>
+    <input type="text" th:field="*{name}" required/><br><br>
+
+    <label>Quốc gia: </label>
+    <input type="text" th:field="*{country}" required/><br><br>
+
+    <label>Diện tích: </label>
+    <input type="number" th:field="*{area}" step="0.01" required/><br><br>
+
+    <label>Dân số: </label>
+    <input type="number" th:field="*{population}" required/><br><br>
+
+    <label>GDP: </label>
+    <input type="number" th:field="*{gdp}" step="0.01" required/><br><br>
+
+    <label>Mô tả: </label>
+    <textarea th:field="*{description}"></textarea><br><br>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+<br>
+<a th:href="@{/capitals}">⬅ Quay lại danh sách</a>
+</body>
+</html>

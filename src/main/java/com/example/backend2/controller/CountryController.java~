@@ -1,0 +1,55 @@
+package com.example.backend2.controller;
+
+import com.example.backend2.model.Country;
+import com.example.backend2.service.ICountryService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/countries")
+public class CountryController {
+
+    @Autowired
+    private ICountryService countryService;
+
+    @GetMapping
+    public Iterable<Country> getAllCountries() {
+        return countryService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Country> getCountryById(@PathVariable Long id) {
+        Optional<Country> country = countryService.findById(id);
+        return country.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public Country createCountry(@RequestBody Country country) {
+        return countryService.save(country);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Country> updateCountry(@PathVariable Long id, @RequestBody Country updatedCountry) {
+        return countryService.findById(id).map(country -> {
+            country.setName(updatedCountry.getName());
+            country.setCapital(updatedCountry.getCapital());
+            country.setArea(updatedCountry.getArea());
+            country.setPopulation(updatedCountry.getPopulation());
+            country.setGdp(updatedCountry.getGdp());
+            country.setDescription(updatedCountry.getDescription());
+            return ResponseEntity.ok(countryService.save(country));
+        }).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCountry(@PathVariable Long id) {
+        if (countryService.findById(id).isPresent()) {
+            countryService.delete(id);
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
+}

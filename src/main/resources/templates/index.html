@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Capital</title>
+</head>
+<body>
+<h2>Danh sách Capital</h2>
+
+<a th:href="@{/capitals/new}">➕ Thêm Capital mới</a>
+<br><br>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Quốc gia</th>
+        <th>Diện tích</th>
+        <th>Dân số</th>
+        <th>GDP</th>
+        <th>Mô tả</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="capital : ${capitals}">
+        <td th:text="${capital.id}"></td>
+        <td th:text="${capital.name}"></td>
+        <td th:text="${capital.country}"></td>
+        <td th:text="${capital.area}"></td>
+        <td th:text="${capital.population}"></td>
+        <td th:text="${capital.gdp}"></td>
+        <td th:text="${capital.description}"></td>
+        <td>
+            <a th:href="@{'/capitals/' + ${capital.id}}">Chi tiết</a> |
+            <a th:href="@{'/capitals/edit/' + ${capital.id}}">Sửa</a> |
+            <a th:href="@{'/capitals/delete/' + ${capital.id}}"
+               onclick="return confirm('Bạn có chắc muốn xóa?');">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+package com.example.backend2.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name = "country")
+public class Country {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String capital;
+    private double area;
+    private int population;
+    private double gdp;
+    private String description;
+
+    public Country(Long id, String name, String capital, double area, int population, double gdp, String description) {
+        this.id = id;
+        this.name = name;
+        this.capital = capital;
+        this.area = area;
+        this.population = population;
+        this.gdp = gdp;
+        this.description = description;
+    }
+}

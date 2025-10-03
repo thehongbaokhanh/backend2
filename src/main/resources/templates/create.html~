@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm thành phố mới</title>
+</head>
+<body>
+<h1>Thêm thành phố mới</h1>
+<form id="form">
+    <p>Tên: <input name="name"></p>
+    <p>Quốc gia: <input name="country"></p>
+    <p>Dân số: <input name="population" type="number"></p>
+    <p>Diện tích: <input name="area" type="number"></p>
+    <p>GDP: <input name="gdp" type="number"></p>
+    <p>Mô tả: <input name="description"></p>
+    <button type="submit">Lưu</button>
+</form>
+<a href="index.html"> Quay lại</a>
+
+<script>
+    document.getElementById("form").onsubmit = async (e) => {
+        e.preventDefault();
+        const form = e.target;
+
+        const data = {
+            name: form.name.value,
+            country: form.country.value,
+            population: form.population.value,
+            area: form.area.value,
+            gdp: form.gdp.value,
+            description: form.description.value
+        };
+
+        await fetch("/api/capitals", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        window.location.href = "index.html";
+    };
+</script>
+</body>
+</html>

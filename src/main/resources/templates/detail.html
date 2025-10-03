@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết Capital</title>
+</head>
+<body>
+<h2>Chi tiết Capital</h2>
+
+<p><strong>ID:</strong> <span th:text="${capital.id}"></span></p>
+<p><strong>Tên:</strong> <span th:text="${capital.name}"></span></p>
+<p><strong>Quốc gia:</strong> <span th:text="${capital.country}"></span></p>
+<p><strong>Diện tích:</strong> <span th:text="${capital.area}"></span></p>
+<p><strong>Dân số:</strong> <span th:text="${capital.population}"></span></p>
+<p><strong>GDP:</strong> <span th:text="${capital.gdp}"></span></p>
+<p><strong>Mô tả:</strong> <span th:text="${capital.description}"></span></p>
+
+<br>
+<a th:href="@{/capitals}">⬅ Quay lại danh sách</a>
+</body>
+</html>
